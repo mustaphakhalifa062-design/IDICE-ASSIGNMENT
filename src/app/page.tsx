@@ -19,10 +19,6 @@ export default function HomePage() {
 
       <section className="flex min-h-screen items-center justify-center px-5 py-10 sm:px-10">
         <div className="w-full max-w-md">
-          <div className="mb-9 lg:hidden">
-            <div className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-brand text-xl font-bold text-white">S</div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-brand">School Portal</p>
-          </div>
           <p className="text-sm font-semibold text-brand">WELCOME BACK</p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-ink">Sign in to your account</h2>
           <p className="mt-2 text-slate-500">Choose your role to preview the matching dashboard.</p>

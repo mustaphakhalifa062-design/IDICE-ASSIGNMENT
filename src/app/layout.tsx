@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "School Portal",
-  description: "Secondary school management portal starter",
+  description: "Secondary school management portal",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

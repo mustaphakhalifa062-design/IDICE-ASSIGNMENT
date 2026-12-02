@@ -1,7 +1,3 @@
--- Phase 1 starter schema for Supabase / PostgreSQL.
--- Run in the Supabase SQL Editor in a development project.
--- public.users stores profile data; authentication remains in auth.users.
-
 create type public.app_role as enum ('admin', 'teacher', 'student', 'parent');
 
 create table public.users (
@@ -62,6 +58,3 @@ create index students_parent_idx on public.students (parent_id);
 create index grades_student_idx on public.grades (student_id);
 create index grades_subject_idx on public.grades (subject_id);
 create index grades_class_idx on public.grades (class_id);
-
--- Before exposing these tables to real users, enable Row Level Security and
--- create policies that enforce the correct access for each app_role.

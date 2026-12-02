@@ -4,11 +4,7 @@ import { DashboardOverview } from "@/components/dashboard-overview";
 import { Sidebar } from "@/components/sidebar";
 import { isRole } from "@/lib/roles";
 
-type DashboardPageProps = {
-  params: { role: string };
-};
-
-export default function DashboardPage({ params }: DashboardPageProps) {
+export default function DashboardPage({ params }: { params: { role: string } }) {
   if (!isRole(params.role)) notFound();
 
   return (

@@ -1,10 +1,6 @@
 import type { Role } from "@/lib/roles";
 
-export type NavigationItem = {
-  label: string;
-  icon: string;
-};
-
+export type NavigationItem = { label: string; icon: string };
 export type RoleConfig = {
   label: string;
   welcome: string;
@@ -12,44 +8,29 @@ export type RoleConfig = {
   navigation: NavigationItem[];
 };
 
-const sharedIcons: Record<string, string> = {
-  Students: "♧",
-  Classes: "▦",
-  Attendance: "✓",
-  Grades: "▤",
-  Fees: "$",
-  Announcements: "◉",
-  "My Classes": "▦",
-  "My Children": "♧",
-};
-
-function items(labels: string[]): NavigationItem[] {
-  return labels.map((label) => ({ label, icon: sharedIcons[label] ?? "•" }));
-}
-
 export const roleConfig: Record<Role, RoleConfig> = {
   admin: {
     label: "Administrator",
     welcome: "Welcome to your school overview",
     description: "Manage your school community from one place.",
-    navigation: items(["Students", "Classes", "Attendance", "Grades", "Fees", "Announcements"]),
+    navigation: ["Students", "Classes", "Attendance", "Grades", "Fees", "Announcements"].map((label) => ({ label, icon: "•" })),
   },
   teacher: {
     label: "Teacher",
     welcome: "Welcome to your teaching workspace",
-    description: "Your classes and day-to-day teaching tools, all together.",
-    navigation: items(["My Classes", "Attendance", "Grades", "Announcements"]),
+    description: "Your classes and teaching tools, all together.",
+    navigation: ["My Classes", "Attendance", "Grades", "Announcements"].map((label) => ({ label, icon: "•" })),
   },
   student: {
     label: "Student",
     welcome: "Welcome to your student portal",
     description: "Keep up with classes, grades, and school news.",
-    navigation: items(["My Classes", "Attendance", "Grades", "Fees", "Announcements"]),
+    navigation: ["My Classes", "Attendance", "Grades", "Fees", "Announcements"].map((label) => ({ label, icon: "•" })),
   },
   parent: {
     label: "Parent / Guardian",
     welcome: "Welcome to your family portal",
     description: "Stay connected with your child's school progress.",
-    navigation: items(["My Children", "Attendance", "Grades", "Fees", "Announcements"]),
+    navigation: ["My Children", "Attendance", "Grades", "Fees", "Announcements"].map((label) => ({ label, icon: "•" })),
   },
 };
